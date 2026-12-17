@@ -32,7 +32,11 @@ accent_image: /assets/img/sidebar-bg.jpg
 
 # Hydejack 설정
 hydejack:
-  no_break_layout: false
+  no_break_layout: true
+  no_large_headings: true
+  no_third_column: true
+  no_breadcrumbs: true
+  post_addons: [related] # 작성자 박스(About) 제외, 관련 글만
   no_inline_css: false
   no_third_party_analytics: false
   hide_last_modified: false

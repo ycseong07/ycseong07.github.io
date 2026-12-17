@@ -1,0 +1,183 @@
+// 간결한 단일 열 블로그 레이아웃 (사이드바 제거 후 Hydejack 기본값 덮어쓰기)
+
+$col: 44rem; // 본문 폭: 한글 기준 한 줄 약 40자
+
+body::before { display: none; } // 사이드바 자리의 회색 띠
+
+// 모든 화면 폭에서 가운데 단일 열
+.content {
+  max-width: $col;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 6rem 1rem 8rem;
+
+  @media screen and (min-width: $break-point-1) {
+    max-width: $col;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media screen and (min-width: $break-point-5) {
+    max-width: $col;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 6rem;
+  }
+}
+
+// 상단바: 사이트 이름 왼쪽, 메뉴 오른쪽, 아래에 얇은 선 하나
+.site-header {
+  background: var(--body-bg);
+  border-bottom: 1px solid var(--border-color);
+
+  > .content {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 3.5rem;
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 0;
+    &::before { display: none; }
+  }
+
+  a {
+    text-decoration: none;
+    border-bottom: none;
+    color: var(--body-color);
+  }
+
+  .site-title {
+    font-weight: 700;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: .95rem;
+    a { color: var(--gray); }
+    a:hover { color: var(--body-color); }
+  }
+
+  .nav-btn-bar {
+    margin: 0 -.75rem 0 0;
+    height: 3.5rem;
+    background: none;
+  }
+
+  .nav-btn {
+    height: 3.5rem;
+    width: 2.5rem;
+    border: none;
+  }
+}
+
+// 키보드 포커스
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// 제목 위계: 굵기와 크기만으로 구분
+.content {
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    word-break: keep-all; // 한글 단어 중간에서 줄바꿈하지 않음
+    overflow-wrap: anywhere; // 대신 긴 영문/경로는 줄바꿈
+  }
+
+  .page-title, .post-title {
+    font-size: 1.9rem;
+    line-height: 1.35;
+    margin-bottom: .75rem;
+    @media screen and (max-width: $break-point-1) {
+      font-size: 1.55rem;
+    }
+  }
+
+  // 글 본문 안의 제목(마크다운 #, ##, ###)
+  .post > h1 { font-size: 1.45rem; line-height: 1.4; margin-top: 2.75rem; }
+  .post > h2 { font-size: 1.25rem; line-height: 1.45; margin-top: 2.25rem; }
+  .post > h3 { font-size: 1.1rem; line-height: 1.5; margin-top: 1.75rem; }
+}
+
+.post-date {
+  font-size: .9rem;
+  font-weight: 400;
+  height: auto;
+  margin-top: 0;
+}
+
+// 본문 가독성
+.post {
+  line-height: 1.8;
+
+  p, li { overflow-wrap: break-word; }
+
+  code {
+    overflow-wrap: anywhere; // 긴 인라인 코드가 화면 밖으로 밀지 않도록
+    font-size: .875em;
+  }
+
+  pre {
+    overflow-x: auto; // 긴 코드 블록은 블록 안에서만 가로 스크롤
+    max-width: 100%;
+    code { overflow-wrap: normal; }
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+hr.dingbat { display: none; } // 글 끝 장식 아이콘
+
+// 관련 글 / 연도별 목록: 제목을 과하게 키우지 않음
+.related h2 { font-size: 1.1rem; }
+.related-posts > li { font-weight: 500; }
+
+// 홈: 최근 글 목록
+.home-intro {
+  color: var(--gray);
+  margin: 0 0 2.5rem;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+
+  > li {
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--border-color);
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    line-height: 1.45;
+    margin: 0 0 .35rem;
+    a { text-decoration: none; border-bottom: none; color: var(--body-color); }
+    a:hover { color: var(--accent-color); }
+  }
+
+  p {
+    margin: 0 0 .4rem;
+    color: var(--gray-text);
+    font-size: .95rem;
+    line-height: 1.65;
+  }
+
+  time {
+    display: block;
+    font-size: .85rem;
+    color: var(--gray);
+  }
+}

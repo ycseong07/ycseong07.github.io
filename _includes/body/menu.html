@@ -1,0 +1,12 @@
+<header id="_navbar" class="navbar fixed-top site-header" role="banner">
+  <div class="content">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="{{ site.data.strings.navigation | default:'Navigation' }}">
+      {% for node in site.menu %}
+        <a href="{% include_cached smart-url url=node.url %}">{{ node.title }}</a>
+      {% endfor %}
+    </nav>
+    {% comment %}테마 JS가 다크 모드 버튼을 .nav-span 앞에 넣는다{% endcomment %}
+    <div class="nav-btn-bar"><div class="nav-span"></div></div>
+  </div>
+</header>

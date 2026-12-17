@@ -1,0 +1,22 @@
+{% include_cached pro/dark-mode-fix.html %}
+
+{% assign assets_url = "/assets/" | relative_url %}
+<hy-push-state
+  id="_pushState"
+  replace-selector="#_main"
+  link-selector="a[href]:not([href^='{{ assets_url }}']):not(.external):not(.no-push-state)"
+  script-selector="script"
+  duration="500"
+  hashchange
+>
+  {% comment %}사이드바(drawer) 대신 상단바(body/menu.html)만 사용{% endcomment %}
+  {% include_cached body/menu.html %}
+  {% include body/main.html %}
+</hy-push-state>
+
+{% unless page.redirect %}
+  {% include_cached body/scripts.html %}
+  {% include my-body.html %}
+{% endunless %}
+
+{% include_cached templates/index.html %}
